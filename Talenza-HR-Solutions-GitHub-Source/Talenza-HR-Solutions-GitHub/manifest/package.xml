@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>ReimbursementBulkTest</members>
+        <members>ReimbursementService</members>
+        <members>ReimbursementServiceTest</members>
+        <members>ReimbursementSummaryController</members>
+        <members>ReimbursementTestDataFactory</members>
+        <members>ReimbursementTriggerHandler</members>
+        <members>ReimbursementTriggerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>ReimbursementRequestTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>reimbursementSummary</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>68.0</version>
+</Package>

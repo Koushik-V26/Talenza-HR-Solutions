@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="Reimbursement Summary" icon-name="standard:orders">
+
+        <div class="slds-p-horizontal_medium slds-p-top_small">
+            <lightning-button
+                label="Refresh Summary"
+                icon-name="utility:refresh"
+                onclick={handleRefresh}
+                variant="brand">
+            </lightning-button>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading reimbursement summary"
+                size="medium">
+            </lightning-spinner>
+        </template>
+
+        <template if:true={hasData}>
+            <div class="slds-grid slds-wrap slds-p-around_medium">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-around_small">
+                    <div class="summary-box">
+                        <p>Total Requests</p>
+                        <h2>{summary.totalRequests}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-around_small">
+                    <div class="summary-box">
+                        <p>Total Requested</p>
+                        <h2>
+                            <lightning-formatted-number
+                                value={summary.totalRequested}
+                                format-style="currency"
+                                currency-code="INR">
+                            </lightning-formatted-number>
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-around_small">
+                    <div class="summary-box">
+                        <p>Total Approved</p>
+                        <h2>
+                            <lightning-formatted-number
+                                value={summary.totalApproved}
+                                format-style="currency"
+                                currency-code="INR">
+                            </lightning-formatted-number>
+                        </h2>
+                    </div>
+                </div>
+
+            </div>
+        </template>
+
+        <template if:true={hasNoData}>
+            <p class="slds-p-around_medium slds-text-align_center">
+                No reimbursement requests available.
+            </p>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">
+                Unable to load reimbursement summary.
+            </p>
+        </template>
+
+    </lightning-card>
+</template>
